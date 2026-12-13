@@ -7,20 +7,57 @@
 
 import SwiftUI
 
+// Tabs for the detail view
+enum Tabs: Hashable {
+    case user
+    case skills
+    case graph
+}
+
 struct UserDeatailView: View {
     let user: User
+    @State private var selectedTab: Tabs = .user
     
     var body: some View {
-        Form {
-            Section("Personal Information") {
-                LabeledContent("Name", value: user.name)
+        TabView(selection: $selectedTab) {
+            // User details tab
+            NavigationStack {
+                Form {
+                    Section("Personal Information") {
+                        LabeledContent("Name", value: user.name)
+                    }
+                    
+                    Section("Contact") {
+                        LabeledContent("email", value: user.email ?? "Unknown")
+                    }
+                }
+                .navigationTitle("User Details")
             }
+            .tabItem {
+                Label("User", systemImage: "person")
+            }
+            .tag(Tabs.user)
             
-            Section("Contact") {
-                LabeledContent("email", value: user.email ?? "Unknown")
+            // Skills tab (placeholder)
+            NavigationStack {
+                Text("Skills placeholder")
+                    .navigationTitle("Skills")
             }
+            .tabItem {
+                Label("Skills", systemImage: "list.bullet")
+            }
+            .tag(Tabs.skills)
+            
+            // Graph tab (placeholder)
+            NavigationStack {
+                Text("Graph placeholder")
+                    .navigationTitle("Graph")
+            }
+            .tabItem {
+                Label("Graph", systemImage: "chart.bar")
+            }
+            .tag(Tabs.graph)
         }
-        .navigationTitle("User Details")
     }
 }
 
