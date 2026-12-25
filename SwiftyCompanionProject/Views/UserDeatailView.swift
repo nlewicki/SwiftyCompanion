@@ -24,7 +24,7 @@ struct UserDeatailView: View {
             NavigationStack {
                 Form {
                     Section("Personal Information") {
-                        LabeledContent("Name", value: user.name)
+                        LabeledContent("Name", value: user.usualFullName)
                     }
                     
                     Section("Contact") {
@@ -61,13 +61,13 @@ struct UserDeatailView: View {
     }
 }
 
-#Preview {
-    NavigationStack {
-        UserDeatailView(
-            user: User(
-                id: 1,
-                name: "Nico",
-                email: "nico@example.com")
-        )
-    }
-}
+//#Preview {
+//    NavigationStack {
+//        UserDeatailView(
+//            user: User(
+//                id: 1,
+//                name: "Nico",
+//                email: "nico@example.com")
+//        )
+//    }
+//}

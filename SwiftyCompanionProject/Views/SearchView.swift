@@ -9,18 +9,13 @@ import SwiftUI
 struct SearchView : View {
     @State private var searchText: String = ""
     
-    let users = [
-        User(id: 1, name: "Nico", email: "nico@test.com"),
-        User(id: 2, name: "Max", email: nil),
-        User(id: 3, name: "Tom", email: nil),
-    ]
+    let users: [User] = []
     
     var filteredUsers: [User] {
         if searchText.isEmpty {
             return []
         }
-        return users.filter { user in
-            user.name.localizedCaseInsensitiveContains(searchText)
+        return users.filter { user in user.login.localizedCaseInsensitiveContains(searchText)
         }
     }
     
@@ -44,7 +39,7 @@ struct SearchView : View {
                     NavigationLink {
                         UserDeatailView(user: user)
                     } label: {
-                        Text (user.name)
+                        Text (user.login)
                     }
                 }
                 .padding(.leading, 25)
