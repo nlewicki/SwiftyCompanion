@@ -4,7 +4,47 @@
 //
 //  Created by Nico Lewicki on 07.12.26.
 //
+import Foundation
 
-//class UserService {
-//   func searchUser() async throws -> User
-//}
+class UserService {
+    private var cachedToken: Token?
+    
+    func fetchToken() async throws -> Token {
+        guard let uid = Bundle.main.object(forInfoDictionaryKey: "API_UID") as? String else {
+            throw URLError(.userAuthenticationRequired)}
+        guard let secret = Bundle.main.object(forInfoDictionaryKey: "API_SECRET") as? String else {
+            throw URLError(.userAuthenticationRequired)}
+        let url = URL(string: "https://api.intra.42.fr/oauth/token")!
+        var request = URLRequest(url: url)
+        let body = "grant_type=client_credentials&client_id=\(uid)&client_secret=\(secret)"
+        request.httpMethod = "POST"
+        request.httpBody = body.data(using: .utf8)
+        
+        let (data, _) = try await URLSession.shared.data(for: request)
+        return try JSONDecoder().decode(Token.self, from: data)
+    }
+    
+    func getToken() async throws -> Token {
+        if let cachedToken {
+            return cachedToken
+        }
+        print("Hole neues Token")
+        let newToken = try await fetchToken()
+        cachedToken = newToken
+        return newToken
+    }
+    
+    func fetchUser(login: String) async throws -> User {
+        let key = try await getToken()
+        
+        guard let url = URL(string: "https://api.intra.42.fr/v2/users/\(login)") else {
+            throw URLError(.badURL)
+        }
+        
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
+        
+        let (data, _) = try await URLSession.shared.data(for: request)
+        return try JSONDecoder().decode(User.self, from: data)
+    }
+}

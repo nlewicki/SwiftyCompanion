@@ -8,6 +8,7 @@ import SwiftUI
 
 struct SearchView : View {
     @State private var searchText: String = ""
+    @State private var service = UserService()
     
     let users: [User] = []
     
@@ -46,6 +47,14 @@ struct SearchView : View {
             }
         }
         .navigationTitle("User Search")
+        .task {
+            do {
+                let user = try await service.fetchUser(login: "nlew123icki")
+                print(user.usualFullName, user.wallet, user.email, user.projectsUsers.count)
+            } catch {
+                print("fehler:", error)
+            }
+        }
         .padding()
         
         Spacer()
