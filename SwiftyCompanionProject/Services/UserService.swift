@@ -20,7 +20,8 @@ class UserService {
         request.httpMethod = "POST"
         request.httpBody = body.data(using: .utf8)
         
-        let (data, _) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try checkStatus(response)
         return try JSONDecoder().decode(Token.self, from: data)
     }
     
@@ -44,7 +45,21 @@ class UserService {
         var request = URLRequest(url: url)
         request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
         
-        let (data, _) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try checkStatus(response)
         return try JSONDecoder().decode(User.self, from: data)
+    }
+    
+    private func checkStatus(_ response: URLResponse) throws {
+        guard let http = response as? HTTPURLResponse else {
+            throw URLError(.badServerResponse)
+        }
+        switch http.statusCode {
+        case 200: return
+        case 404: throw APIError.userNotFound
+        case 401: throw APIError.unauthorized
+        case 429: throw APIError.tooManyRequests
+        default: throw APIError.serverError(http.statusCode)
+        }
     }
 }

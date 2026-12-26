@@ -49,10 +49,10 @@ struct SearchView : View {
         .navigationTitle("User Search")
         .task {
             do {
-                let user = try await service.fetchUser(login: "nlew123icki")
-                print(user.usualFullName, user.wallet, user.email, user.projectsUsers.count)
+                let user = try await service.fetchUser(login: "nlewicki")
+                print(user.usualFullName, user.wallet, user.email ?? "test", user.projectsUsers.count)
             } catch {
-                print("fehler:", error)
+                print("fehler:", error.localizedDescription)
             }
         }
         .padding()
