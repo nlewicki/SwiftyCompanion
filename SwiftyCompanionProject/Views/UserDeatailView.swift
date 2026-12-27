@@ -58,8 +58,8 @@ struct UserDeatailView: View {
             }
             .tag(Tabs.user)
             
-            // Skills tab (placeholder)
-            Text("Skills placeholder")
+            // Skills tab
+            SkillsView(skills: user.mainCursus?.skills ?? [])
                 .tabItem {
                     Label("Skills", systemImage: "list.bullet")
                 }

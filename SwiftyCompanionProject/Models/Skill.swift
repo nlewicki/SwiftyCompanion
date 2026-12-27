@@ -12,4 +12,8 @@ struct Skill: Codable, Identifiable {
     let id: Int
     let name: String
     let level: Double
+    
+    var progress: Double {
+        level.truncatingRemainder(dividingBy: 1)
+    }
 }
