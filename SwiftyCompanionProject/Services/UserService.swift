@@ -7,7 +7,7 @@
 import Foundation
 
 class UserService {
-    private var cachedToken: Token? = Token(accessToken: "kaputt", expiresIn: 7200)
+    private var cachedToken: Token?
     
     
     func fetchToken() async throws -> Token {
