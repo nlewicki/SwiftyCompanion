@@ -9,56 +9,64 @@ import SwiftUI
 struct SearchView : View {
     @State private var searchText: String = ""
     @State private var service = UserService()
+    @State private var isLoading = false
+    @State private var errorMessage: String?
+    @State private var userList: [UserSummary] = []
     
-    let users: [User] = []
-    
-    var filteredUsers: [User] {
-        if searchText.isEmpty {
-            return []
+    func search() async {
+        isLoading = true
+        errorMessage = nil
+        userList = []
+        
+        do {
+            userList = try await service.searchUsers(text: searchText)
+            if userList.isEmpty {
+                errorMessage = "User not found."
+            }
+        } catch {
+            errorMessage = error.localizedDescription
         }
-        return users.filter { user in user.login.localizedCaseInsensitiveContains(searchText)
-        }
+        isLoading = false
     }
+    
     
     var body: some View {
         NavigationStack {
             VStack (spacing: 20){
                 Text("Search for friends")
-                        .font(.largeTitle)
-                        .bold()
-            }
-            
-            HStack {
-                Image(systemName: "magnifyingglass")
-                TextField("Search for a user...", text: $searchText)
-                .autocorrectionDisabled()
-            }
-            .padding()
-        
-            if !searchText.isEmpty {
-                List (filteredUsers) { user in
-                    NavigationLink {
-                        UserDeatailView(user: user)
-                    } label: {
-                        Text (user.login)
+                    .font(.largeTitle)
+                    .bold()
+                
+                HStack {
+                    Image(systemName: "magnifyingglass")
+                    TextField("Search for a user...", text: $searchText)
+                        .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                    
+                }
+                .padding()
+                
+                Button("Search") {
+                    Task { await search()}
+                }
+                
+                if isLoading {
+                    ProgressView()
+                } else if let errorMessage {
+                    Text(errorMessage)
+                } else {
+                    List(userList) {user in
+                        NavigationLink(user.login) {
+                            Text("Details for \(user.login)")
+                        }
                     }
                 }
-                .padding(.leading, 25)
+                Spacer()
             }
+            .padding()
+            
+            
         }
-        .navigationTitle("User Search")
-        .task {
-            do {
-                let user = try await service.fetchUser(login: "nlewicki")
-                print(user.usualFullName, user.wallet, user.email ?? "test", user.projectsUsers.count)
-            } catch {
-                print("fehler:", error.localizedDescription)
-            }
-        }
-        .padding()
-        
-        Spacer()
-
     }
 }
 

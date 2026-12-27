@@ -62,4 +62,25 @@ class UserService {
         default: throw APIError.serverError(http.statusCode)
         }
     }
+    
+    func searchUsers(text: String) async throws -> [UserSummary] {
+        let key = try await getToken()
+        
+        var components = URLComponents(string: "https://api.intra.42.fr/v2/users")!
+        components.queryItems = [
+            URLQueryItem(name: "range[login]", value: "\(text),\(text)z"),
+            URLQueryItem(name: "sort", value: "login"),
+            URLQueryItem(name: "page[size]", value: "30"),
+        ]
+        guard let url = components.url else {
+            throw URLError(.badURL)
+        }
+        
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
+        
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try checkStatus(response)
+        return try JSONDecoder().decode([UserSummary].self, from: data)
+    }
 }
