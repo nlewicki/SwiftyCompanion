@@ -1,5 +1,5 @@
 //
-//  UserDeatailView.swift
+//  UserDetailView.swift
 //  SwiftyCompanion
 //
 //  Created by Nico Lewicki on 07.12.26.
@@ -14,7 +14,7 @@ enum Tabs: Hashable {
     case projects
 }
 
-struct UserDeatailView: View {
+struct UserDetailView: View {
     let user: User
     let service: UserService
     @State private var selectedTab: Tabs = .user
@@ -76,14 +76,3 @@ struct UserDeatailView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 }
-
-//#Preview {
-//    NavigationStack {
-//        UserDeatailView(
-//            user: User(
-//                id: 1,
-//                name: "Nico",
-//                email: "nico@example.com")
-//        )
-//    }
-//}
