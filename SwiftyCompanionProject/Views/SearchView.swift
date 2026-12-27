@@ -57,8 +57,7 @@ struct SearchView : View {
                 } else {
                     List(userList) {user in
                         NavigationLink(user.login) {
-                            Text("Details for \(user.login)")
-                        }
+                            UserProfileView(login: user.login, service: service)                        }
                     }
                 }
                 Spacer()
