@@ -11,7 +11,7 @@ import SwiftUI
 enum Tabs: Hashable {
     case user
     case skills
-    case graph
+    case projects
 }
 
 struct UserDeatailView: View {
@@ -21,17 +21,14 @@ struct UserDeatailView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             // User details tab
-            NavigationStack {
-                Form {
-                    Section("Personal Information") {
-                        LabeledContent("Name", value: user.usualFullName)
-                    }
-                    
-                    Section("Contact") {
-                        LabeledContent("email", value: user.email ?? "Unknown")
-                    }
+            Form {
+                Section("Personal Information") {
+                    LabeledContent("Name", value: user.usualFullName)
                 }
-                .navigationTitle("User Details")
+                
+                Section("Contact") {
+                    LabeledContent("email", value: user.email ?? "Unknown")
+                }
             }
             .tabItem {
                 Label("User", systemImage: "person")
@@ -39,25 +36,21 @@ struct UserDeatailView: View {
             .tag(Tabs.user)
             
             // Skills tab (placeholder)
-            NavigationStack {
-                Text("Skills placeholder")
-                    .navigationTitle("Skills")
-            }
-            .tabItem {
-                Label("Skills", systemImage: "list.bullet")
-            }
-            .tag(Tabs.skills)
+            Text("Skills placeholder")
+                .tabItem {
+                    Label("Skills", systemImage: "list.bullet")
+                }
+                .tag(Tabs.skills)
             
             // Graph tab (placeholder)
-            NavigationStack {
-                Text("Graph placeholder")
-                    .navigationTitle("Graph")
-            }
-            .tabItem {
-                Label("Graph", systemImage: "chart.bar")
-            }
-            .tag(Tabs.graph)
+            Text("Projects placeholder")
+                .tabItem {
+                    Label("Projects", systemImage: "folder")
+                }
+                .tag(Tabs.projects)
         }
+        .navigationTitle(user.login)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
