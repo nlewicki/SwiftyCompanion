@@ -33,12 +33,24 @@ struct UserDeatailView: View {
                 .listRowBackground(Color.clear)
                 
                 Section("Personal Information") {
+                    if let cursus = user.mainCursus {
+                        LabeledContent("Cursus", value: cursus.cursus.name)
+                        LabeledContent("Level", value: String(format: "%.2f", cursus.level))
+                    }
                     LabeledContent("Name", value: user.usualFullName)
+                    LabeledContent("Login", value: user.login)
+                    LabeledContent("Wallet", value: "\(user.wallet)")
+                    LabeledContent("Evaluation Points", value: "\(user.correctionPoint)")
+                    LabeledContent("Location", value: user.location ?? "Unavailable")
+                    
+                    
                 }
                 
                 Section("Contact") {
-                    LabeledContent("email", value: user.email ?? "Unknown")
+                    LabeledContent("E-Mail", value: user.email ?? "Unknown")
                 }
+                
+                
                     
             }
             .tabItem {

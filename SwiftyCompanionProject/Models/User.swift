@@ -22,6 +22,9 @@ struct User: Codable, Identifiable {
     let cursusUsers: [CursusUser]
     let projectsUsers: [ProjectUser]
     
+    var mainCursus: CursusUser? {
+        cursusUsers.first { $0.cursusId == 21 } ?? cursusUsers.last
+    }
     
     
     enum CodingKeys: String, CodingKey {

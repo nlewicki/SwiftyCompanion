@@ -13,13 +13,17 @@ struct CursusUser: Codable, Identifiable {
     let cursusId: Int
     let level: Double
     let skills: [Skill]
+    let cursus: Cursus
     
-    
+    struct Cursus: Codable {
+        let name: String
+    }
     
     enum CodingKeys: String,CodingKey {
         case id
         case cursusId = "cursus_id"
         case level
         case skills
+        case cursus
     }
 }
