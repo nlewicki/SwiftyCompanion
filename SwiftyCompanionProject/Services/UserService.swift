@@ -17,6 +17,7 @@ class UserService {
             throw URLError(.userAuthenticationRequired)}
         let url = URL(string: "https://api.intra.42.fr/oauth/token")!
         var request = URLRequest(url: url)
+        request.timeoutInterval = 10
         let body = "grant_type=client_credentials&client_id=\(uid)&client_secret=\(secret)"
         request.httpMethod = "POST"
         request.httpBody = body.data(using: .utf8)
@@ -53,6 +54,7 @@ class UserService {
         let key = try await getToken()
         
         var request = URLRequest(url: url)
+        request.timeoutInterval = 10
         request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
         
         let (data, response) = try await URLSession.shared.data(for: request)

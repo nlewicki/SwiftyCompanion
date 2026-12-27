@@ -72,6 +72,7 @@ struct SearchView : View {
                         NavigationLink(user.login) {
                             UserProfileView(login: user.login, service: service)                        }
                     }
+                    .listStyle(.plain)
                 }
                 Spacer()
             }
@@ -80,8 +81,4 @@ struct SearchView : View {
             
         }
     }
-}
-
-#Preview {
-    SearchView()
 }
