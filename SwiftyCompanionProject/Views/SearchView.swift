@@ -14,12 +14,20 @@ struct SearchView : View {
     @State private var userList: [UserSummary] = []
     
     func search() async {
+        guard !isLoading else { return }
+        let text = searchText.trimmingCharacters(in: .whitespaces).lowercased()
+        
+        guard !text.isEmpty else {
+            errorMessage = "Please enter a login."
+            return
+        }
+        
         isLoading = true
         errorMessage = nil
         userList = []
         
         do {
-            userList = try await service.searchUsers(text: searchText)
+            userList = try await service.searchUsers(text: text)
             if userList.isEmpty {
                 errorMessage = "User not found."
             }
@@ -42,6 +50,9 @@ struct SearchView : View {
                     TextField("Search for a user...", text: $searchText)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
+                        .onSubmit {
+                            Task { await search()}
+                        }
                     
                 }
                 .padding()
@@ -49,6 +60,8 @@ struct SearchView : View {
                 Button("Search") {
                     Task { await search()}
                 }
+                .buttonStyle(.borderedProminent)
+                .disabled(isLoading)
                 
                 if isLoading {
                     ProgressView()
