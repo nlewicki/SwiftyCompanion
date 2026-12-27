@@ -7,7 +7,8 @@
 import Foundation
 
 class UserService {
-    private var cachedToken: Token?
+    private var cachedToken: Token? = Token(accessToken: "kaputt", expiresIn: 7200)
+    
     
     func fetchToken() async throws -> Token {
         guard let uid = Bundle.main.object(forInfoDictionaryKey: "API_UID") as? String else {
@@ -26,7 +27,7 @@ class UserService {
     }
     
     func getToken() async throws -> Token {
-        if let cachedToken {
+        if let cachedToken, !cachedToken.isExpired{
             return cachedToken
         }
         print("Hole neues Token")
@@ -36,21 +37,19 @@ class UserService {
     }
     
     func fetchUser(login: String) async throws -> User {
-        let key = try await getToken()
-        
         guard let url = URL(string: "https://api.intra.42.fr/v2/users/\(login)") else {
             throw URLError(.badURL)
         }
         
-        var request = URLRequest(url: url)
-        request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
-        
-        let (data, response) = try await URLSession.shared.data(for: request)
-        try checkStatus(response)
+        let data = try await loadData(url: url)
         return try JSONDecoder().decode(User.self, from: data)
     }
     
     func fetchImage(url: URL) async throws -> Data {
+        return try await loadData(url: url)
+    }
+    
+    private func sendRequest(url: URL) async throws -> Data {
         let key = try await getToken()
         
         var request = URLRequest(url: url)
@@ -59,6 +58,16 @@ class UserService {
         let (data, response) = try await URLSession.shared.data(for: request)
         try checkStatus(response)
         return data
+    }
+    
+    private func loadData(url: URL) async throws -> Data {
+        do {
+            return try await sendRequest(url: url)
+        } catch APIError.unauthorized {
+            print("401: Token not allowed. Try again")
+            cachedToken = nil
+            return try await sendRequest(url: url)
+        }
     }
     
     private func checkStatus(_ response: URLResponse) throws {
@@ -75,7 +84,6 @@ class UserService {
     }
     
     func searchUsers(text: String) async throws -> [UserSummary] {
-        let key = try await getToken()
         
         var components = URLComponents(string: "https://api.intra.42.fr/v2/users")!
         components.queryItems = [
@@ -87,11 +95,8 @@ class UserService {
             throw URLError(.badURL)
         }
         
-        var request = URLRequest(url: url)
-        request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
+        let data = try await loadData(url: url)
         
-        let (data, response) = try await URLSession.shared.data(for: request)
-        try checkStatus(response)
         return try JSONDecoder().decode([UserSummary].self, from: data)
     }
 }
