@@ -25,5 +25,10 @@ struct SkillsView: View {
                                     .foregroundStyle(.secondary)
             }
         }
+        .overlay {
+            if skills.isEmpty {
+                ContentUnavailableView("No skills yet.", systemImage: "list.bullet")
+            }
+        }
     }
 }

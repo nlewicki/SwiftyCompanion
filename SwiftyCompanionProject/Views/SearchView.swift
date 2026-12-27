@@ -70,12 +70,13 @@ struct SearchView : View {
                 } else {
                     List(userList) {user in
                         NavigationLink(user.login) {
-                            UserProfileView(login: user.login, service: service)                        }
+                            UserProfileView(login: user.login, service: service)
+                        }
                     }
                     .listStyle(.plain)
                 }
-                Spacer()
             }
+            .frame(maxHeight: .infinity, alignment: .top)
             .padding()
             
             

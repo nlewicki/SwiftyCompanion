@@ -31,7 +31,7 @@ class UserService {
         if let cachedToken, !cachedToken.isExpired{
             return cachedToken
         }
-        print("Hole neues Token")
+        print("Getting new token")
         let newToken = try await fetchToken()
         cachedToken = newToken
         return newToken

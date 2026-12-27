@@ -24,5 +24,10 @@ struct ProjectsView: View {
                 }
             }
         }
+        .overlay {
+            if projects.isEmpty {
+                ContentUnavailableView("No projects yet.", systemImage: "list.bullet")
+            }
+        }
     }
 }

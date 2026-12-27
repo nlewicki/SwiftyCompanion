@@ -65,7 +65,7 @@ struct UserDetailView: View {
                 }
                 .tag(Tabs.skills)
             
-            // Graph tab (placeholder)
+            // Projects tab
             ProjectsView(projects: user.completedProjects)
                 .tabItem {
                     Label("Projects", systemImage: "folder")
