@@ -25,6 +25,9 @@ struct User: Codable, Identifiable {
     var mainCursus: CursusUser? {
         cursusUsers.first { $0.cursusId == 21 } ?? cursusUsers.last
     }
+    var completedProjects: [ProjectUser] {
+        projectsUsers.filter { $0.isValidated != nil}
+    }
     
     
     enum CodingKeys: String, CodingKey {
