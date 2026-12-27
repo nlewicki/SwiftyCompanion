@@ -16,12 +16,22 @@ enum Tabs: Hashable {
 
 struct UserDeatailView: View {
     let user: User
+    let service: UserService
     @State private var selectedTab: Tabs = .user
     
     var body: some View {
         TabView(selection: $selectedTab) {
+            
             // User details tab
             Form {
+                Section {
+                    AvatarView(url: user.image?.versions?.medium, service: service)
+                    .frame(width: 120, height: 120)
+                    .clipShape(Circle())
+                    .frame(maxWidth: .infinity)
+                }
+                .listRowBackground(Color.clear)
+                
                 Section("Personal Information") {
                     LabeledContent("Name", value: user.usualFullName)
                 }
@@ -29,6 +39,7 @@ struct UserDeatailView: View {
                 Section("Contact") {
                     LabeledContent("email", value: user.email ?? "Unknown")
                 }
+                    
             }
             .tabItem {
                 Label("User", systemImage: "person")

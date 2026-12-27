@@ -50,6 +50,17 @@ class UserService {
         return try JSONDecoder().decode(User.self, from: data)
     }
     
+    func fetchImage(url: URL) async throws -> Data {
+        let key = try await getToken()
+        
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(key.accessToken)", forHTTPHeaderField: "Authorization")
+        
+        let (data, response) = try await URLSession.shared.data(for: request)
+        try checkStatus(response)
+        return data
+    }
+    
     private func checkStatus(_ response: URLResponse) throws {
         guard let http = response as? HTTPURLResponse else {
             throw URLError(.badServerResponse)

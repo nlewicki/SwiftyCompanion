@@ -17,7 +17,7 @@ struct UserProfileView: View {
     var body: some View {
         Group {
             if let user {
-                UserDeatailView(user: user)
+                UserDeatailView(user: user, service: service)
             } else if let errorMessage {
                 Text(errorMessage)
             } else {
