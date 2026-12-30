@@ -55,7 +55,10 @@ struct SearchView : View {
                         }
                     
                 }
+                .font(.title3)
                 .padding()
+                .background(.quaternary, in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(Rectangle())
                 
                 Button("Search") {
                     Task { await search()}
@@ -76,7 +79,7 @@ struct SearchView : View {
                     .listStyle(.plain)
                 }
             }
-            .frame(maxHeight: .infinity, alignment: .top)
+            .frame(maxWidth: 600, maxHeight: .infinity, alignment: .top)
             .padding()
             
             
