@@ -1,6 +1,6 @@
 //
 //  Token.swift
-//  SwiftyCompanionProject
+//  SwiftyCompanion
 //
 //  Created by Nico Lewicki on 25.12.26.
 //

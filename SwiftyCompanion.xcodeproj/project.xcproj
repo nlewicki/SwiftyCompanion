@@ -1,8 +1,8 @@
 {
   "default-configuration": "Release",
   "configurations": [
-    { "name": "Debug", "file": { "anchor": "SwiftyCompanionProject", "relative-path": "Secrets.xcconfig" } },
-    { "name": "Release", "file": { "anchor": "SwiftyCompanionProject", "relative-path": "Secrets.xcconfig" } },
+    { "name": "Debug", "file": { "anchor": "SwiftyCompanion", "relative-path": "Secrets.xcconfig" } },
+    { "name": "Release", "file": { "anchor": "SwiftyCompanion", "relative-path": "Secrets.xcconfig" } },
   ],
   "localizations": {
     "development": "en",
@@ -13,13 +13,13 @@
   "files": [
     {
       "kind": "folder",
-      "path": "SwiftyCompanionProject",
+      "path": "SwiftyCompanion",
       "target-membership": [
-        "SwiftyCompanionProject",
+        "SwiftyCompanion",
       ],
       "membership-exceptions": [
         {
-          "target": "SwiftyCompanionProject",
+          "target": "SwiftyCompanion",
           "exclusions": [
             "Info.plist",
           ],
@@ -29,19 +29,19 @@
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/SwiftyCompanionProject.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/SwiftyCompanion.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "SwiftyCompanionProject",
+      "name": "SwiftyCompanion",
       "id": "000000000000000100000000",
-      "product": "Products/SwiftyCompanionProject.app",
+      "product": "Products/SwiftyCompanion.app",
       "product-type": "application",
       "specialized-configurations": [
-        { "name": "Debug", "file": { "anchor": "SwiftyCompanionProject", "relative-path": "Secrets.xcconfig" } },
-        { "name": "Release", "file": { "anchor": "SwiftyCompanionProject", "relative-path": "Secrets.xcconfig" } },
+        { "name": "Debug", "file": { "anchor": "SwiftyCompanion", "relative-path": "Secrets.xcconfig" } },
+        { "name": "Release", "file": { "anchor": "SwiftyCompanion", "relative-path": "Secrets.xcconfig" } },
       ],
       "build-phases": [
         "compile-sources",
@@ -55,7 +55,7 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "INFOPLIST_FILE": "SwiftyCompanionProject/Info.plist",
+        "INFOPLIST_FILE": "SwiftyCompanion/Info.plist",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]": "YES",

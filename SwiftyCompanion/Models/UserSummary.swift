@@ -1,6 +1,6 @@
 //
 //  UserSummary.swift
-//  SwiftyCompanionProject
+//  SwiftyCompanion
 //
 //  Created by Nico Lewicki on 27.12.26.
 //
